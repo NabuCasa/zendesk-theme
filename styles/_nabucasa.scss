@@ -1645,3 +1645,62 @@ main > .container > h2,
 .nowrap {
   white-space: nowrap;
 }
+
+// ¶ links on article and post headings (added by src/heading-anchors.js): faint
+// until the heading is hovered or the link focused; always shown on touch screens
+.article-body,
+.post-body {
+  .heading-anchor {
+    color: var(--nc-color-taupe);
+    font-size: 0.75em;
+    font-weight: 400;
+    opacity: 0;
+    position: relative;
+    text-decoration: none;
+    transition: opacity 180ms ease-out, color 180ms ease-out;
+    vertical-align: 0.1em;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--nc-color-charcoal);
+      text-decoration: none;
+    }
+
+    @media (hover: none) {
+      opacity: 0.5;
+    }
+
+    // "Link copied" pill shown for a moment after a click
+    &.is-copied::after {
+      background-color: var(--nc-color-charcoal);
+      border-radius: 100px;
+      color: var(--nc-color-white);
+      content: attr(data-copied-label);
+      font-family: var(--nc-font-sans);
+      font-size: 0.8125rem;
+      left: calc(100% + 0.5rem);
+      line-height: 1;
+      padding: 0.375rem 0.625rem;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+
+      // On phones the ¶ can sit at the right edge, so show the pill above it,
+      // extending leftwards, where it can't push the page wider
+      @include mobile {
+        bottom: calc(100% + 0.375rem);
+        left: auto;
+        right: 0;
+        top: auto;
+        transform: none;
+      }
+    }
+  }
+
+  :is(h1, h2, h3, h4, h5, h6):hover .heading-anchor,
+  .heading-anchor:focus-visible,
+  .heading-anchor.is-copied {
+    opacity: 1;
+  }
+}
