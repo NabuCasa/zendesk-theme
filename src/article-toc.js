@@ -15,7 +15,7 @@ function slugify(text) {
     .replace(/[\s-]+/g, "-");
 }
 
-function ensureId(heading, usedIds) {
+export function ensureId(heading, usedIds) {
   if (heading.id) {
     usedIds.add(heading.id);
     return heading.id;

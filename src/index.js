@@ -7,3 +7,4 @@ import "./search";
 import "./forms";
 import "./article-toc";
 import "./headings";
+import "./heading-anchors";
